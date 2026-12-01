@@ -1,6 +1,9 @@
 """Rerun the whole planning cycle with one command.   Run: python src/run_pipeline.py
 (Start SQL Server first with: docker compose up -d)"""
-import subprocess, sys
+import os, subprocess, sys
+from pathlib import Path
+
+os.chdir(Path(__file__).resolve().parents[1])   # always run from the project folder, wherever it is started
 
 # Run the four notebooks in order (like clicking "Run All" in each one)
 for notebook in ["01_data_preparation", "02_demand_forecasting", "03_forecast_accuracy", "04_inventory_health"]:
