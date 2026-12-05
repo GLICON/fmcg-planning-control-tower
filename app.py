@@ -121,6 +121,5 @@ with tabs[4]:
 
 # ---- Tab 6: the AI-drafted memo
 with tabs[5]:
-    st.caption("Drafted by AI from the KPI tables only; every figure checked by the planner.")
     memo = Path(__file__).parent / "ai_memo_example.md"
     st.markdown(memo.read_text(encoding="utf-8") if memo.exists() else "Run src/ai_assistant.py to create the memo.")
