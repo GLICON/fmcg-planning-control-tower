@@ -23,6 +23,14 @@ def chart(fig, height=340):
                       legend=dict(orientation="h", y=1.1))
     st.plotly_chart(fig, width="stretch")
 
+# Stop with a clear message if any results are missing (instead of a long error)
+FILES = ["daily_flows.csv", "inventory_health.csv", "model_scores.csv", "forecast_accuracy_by_product.csv",
+         "demand_anomalies.csv", "forecast_next_28_days.csv", "stock_ageing_batches.csv",
+         "sap_marc_safety_stock_proposal.csv"]
+missing = [f for f in FILES if not (OUT / f).exists()]
+if missing:
+    st.error(f"Missing results: {', '.join(missing)}. Run `python src/run_pipeline.py` first.")
+    st.stop()
 
 # Load the results from the notebooks
 flows = load("daily_flows.csv", parse_dates=["date"])
@@ -70,10 +78,12 @@ with tabs[2]:
     names = ["Moving average", "Holt-Winters", "LightGBM (ML)", "Blend"]
     c1, c2 = st.columns(2)
     with c1:
-        chart(go.Figure(go.Bar(x=names, y=scores["WAPE weekly %"], marker_color=BLUE, text=scores["WAPE weekly %"]))
+        chart(go.Figure(go.Bar(x=names, y=scores["WAPE weekly %"], marker_color=BLUE, text=scores["WAPE weekly %"],
+                               texttemplate="%{text:.1f}%"))
               .update_layout(title="Weekly error %: lower is better"), 300)
     with c2:
-        chart(go.Figure(go.Bar(x=names, y=scores["Bias %"], marker_color=ORANGE, text=scores["Bias %"]))
+        chart(go.Figure(go.Bar(x=names, y=scores["Bias %"], marker_color=ORANGE, text=scores["Bias %"],
+                               texttemplate="%{text:+.1f}%"))
               .update_layout(title="Bias %: closer to 0 is better"), 300)
     st.info("No single model wins: blending the moving average with LightGBM gives the lowest weekly error.")
     st.dataframe(accuracy, hide_index=True, width="stretch")
