@@ -68,12 +68,14 @@ with tabs[1]:
 # ---- Tab 3: which forecast is best, accuracy by product, unusual days
 with tabs[2]:
     names = ["Moving average", "Holt-Winters", "LightGBM (ML)", "Blend"]
-    c1, c2 = st.columns(2)
+    c1, c2 = st.columns(2)    
     with c1:
-        chart(go.Figure(go.Bar(x=names, y=scores["WAPE weekly %"], marker_color=BLUE, text=scores["WAPE weekly %"]))
+        chart(go.Figure(go.Bar(x=names, y=scores["WAPE weekly %"], marker_color=BLUE, text=scores["WAPE weekly %"],
+                               texttemplate="%{text:.1f}%"))
               .update_layout(title="Weekly error %: lower is better"), 300)
     with c2:
-        chart(go.Figure(go.Bar(x=names, y=scores["Bias %"], marker_color=ORANGE, text=scores["Bias %"]))
+        chart(go.Figure(go.Bar(x=names, y=scores["Bias %"], marker_color=ORANGE, text=scores["Bias %"],
+                               texttemplate="%{text:+.1f}%"))
               .update_layout(title="Bias %: closer to 0 is better"), 300)
     st.info("No single model wins: blending the moving average with LightGBM gives the lowest weekly error.")
     st.dataframe(accuracy, hide_index=True, width="stretch")
@@ -121,6 +123,5 @@ with tabs[4]:
 
 # ---- Tab 6: the AI-drafted memo
 with tabs[5]:
-    st.caption("Drafted by AI from the KPI tables only; every figure checked by the planner.")
     memo = Path(__file__).parent / "ai_memo_example.md"
     st.markdown(memo.read_text(encoding="utf-8") if memo.exists() else "Run src/ai_assistant.py to create the memo.")
