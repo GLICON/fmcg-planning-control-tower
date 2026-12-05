@@ -1,6 +1,6 @@
 # Weekly Planning Memo: Production & Procurement
 
-> Drafted by AI from the KPI tables only; every figure checked by me. (prompt in `outputs/ai_prompt.txt`).
+> Drafted by AI from the KPI tables only; every figure checked by Planner. (prompt in `outputs/ai_prompt.txt`).
 
 > **Reviewer's note:** I checked every figure against `outputs/inventory_health.csv`, `forecast_accuracy_by_product.csv` and `demand_anomalies.csv`; all were correct. I changed the owner of actions 1 and 4 from Procurement to Production planning (these products are made in-house, so the 30-day lead time is the production cycle), replaced the AI's suggested cause for SOS005L04P with the post-Eid demand drop, and corrected the count of flagged products to 18.
 
