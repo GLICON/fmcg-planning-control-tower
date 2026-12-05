@@ -23,6 +23,14 @@ def chart(fig, height=340):
                       legend=dict(orientation="h", y=1.1))
     st.plotly_chart(fig, width="stretch")
 
+# Stop with a clear message if any results are missing (instead of a long error)
+FILES = ["daily_flows.csv", "inventory_health.csv", "model_scores.csv", "forecast_accuracy_by_product.csv",
+         "demand_anomalies.csv", "forecast_next_28_days.csv", "stock_ageing_batches.csv",
+         "sap_marc_safety_stock_proposal.csv"]
+missing = [f for f in FILES if not (OUT / f).exists()]
+if missing:
+    st.error(f"Missing results: {', '.join(missing)}. Run `python src/run_pipeline.py` first.")
+    st.stop()
 
 # Load the results from the notebooks
 flows = load("daily_flows.csv", parse_dates=["date"])
