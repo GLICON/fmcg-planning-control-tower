@@ -1,0 +1,28 @@
+version: 2
+
+# Tests on the cleaned source data (run with: dbt build)
+models:
+  - name: stg_sap__materials
+    columns:
+      - name: product
+        data_tests:
+          - unique                  # each material appears once
+          - not_null
+
+  - name: stg_sap__sales_orders
+    columns:
+      - name: product
+        data_tests:
+          - not_null
+          - relationships:          # every order must have a material master record
+              arguments:
+                to: ref('stg_sap__materials')
+                field: product
+
+  - name: stg_sap__goods_movements
+    columns:
+      - name: movement_type
+        data_tests:
+          - accepted_values:        # only the three movement types we expect
+              arguments:
+                values: ['101', '311', '601']
