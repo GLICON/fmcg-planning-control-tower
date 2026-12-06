@@ -1,0 +1,15 @@
+# How dbt connects to SQL Server in Docker (safe to commit: the password comes from your environment)
+fmcg_planning:
+  target: dev
+  outputs:
+    dev:
+      type: sqlserver
+      backend: mssql-python                              # Microsoft's driver, no ODBC install needed
+      server: localhost
+      port: 1433
+      database: fmcg_planning
+      schema: analytics                                  # dbt builds everything in the "analytics" schema
+      user: sa
+      password: "{{ env_var('MSSQL_SA_PASSWORD') }}"
+      encrypt: true
+      trust_cert: true                                   # accept the local server's self-signed certificate

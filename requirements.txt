@@ -16,3 +16,6 @@ streamlit>=1.40
 plotly>=5.24
 # AI planning assistant
 anthropic
+# Add Data modelling and tests
+dbt-sqlserver
+mssql-python

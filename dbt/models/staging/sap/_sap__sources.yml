@@ -1,0 +1,12 @@
+version: 2
+
+# The raw tables loaded by notebook 01 (SAP-style names)
+sources:
+  - name: sap
+    schema: dbo
+    tables:
+      - name: MARA       # material master
+      - name: MARC       # plant data per material
+      - name: VBAP       # sales order items
+      - name: MSEG       # goods movements
+      - name: dim_date   # calendar, one row per day

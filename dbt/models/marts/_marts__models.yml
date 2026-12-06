@@ -1,0 +1,34 @@
+version: 2
+
+# Tests on the final tables (run with: dbt build)
+models:
+  - name: fct_daily_flows
+    description: One row per product per day with ordered, produced, issued and delivered units.
+    columns:
+      - name: product
+        data_tests:
+          - not_null
+      - name: calendar_date
+        data_tests:
+          - not_null
+
+  - name: dim_product
+    description: One row per product with its group, plant and Active/Inactive status.
+    columns:
+      - name: product
+        data_tests:
+          - unique
+          - not_null
+      - name: status
+        data_tests:
+          - accepted_values:        # only these two values are allowed
+              arguments:
+                values: ['Active', 'Inactive']
+
+  - name: dim_date
+    description: One row per day.
+    columns:
+      - name: calendar_date
+        data_tests:
+          - unique
+          - not_null
