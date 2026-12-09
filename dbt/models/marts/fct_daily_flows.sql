@@ -5,7 +5,8 @@
 with orders as (
     select product, order_date,
            sum(ordered_units)  as ordered_units,
-           sum(ordered_tonnes) as ordered_tonnesfrom {{ ref('stg_sap__sales_orders') }}
+           sum(ordered_tonnes) as ordered_tonnes
+    from {{ ref('stg_sap__sales_orders') }}
     group by product, order_date
 ),
 
