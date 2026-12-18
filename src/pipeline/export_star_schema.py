@@ -1,7 +1,4 @@
-"""Step 4 (after dbt build): read the tested star schema and save it for the next steps.
-
-Run: python src/pipeline/export_star_schema.py
-"""
+"""(After dbt build): read the tested star schema and save it for the next steps"""
 import logging
 
 import pandas as pd
