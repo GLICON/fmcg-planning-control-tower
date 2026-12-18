@@ -1,8 +1,7 @@
-"""Step 1: load the raw SupplyGraph files into SQL Server as SAP-style tables.
+"""Load the raw SupplyGraph files into SQL Server as SAP-style tables.
 
 Tables: MARA (material master), MARC (plant data), VBAP (sales order items),
 MSEG (goods movements) and dim_date (calendar).
-Run: python src/pipeline/load_raw_data.py
 """
 import logging
 
