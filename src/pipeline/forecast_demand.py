@@ -1,7 +1,6 @@
-"""Step 5: test four forecasting methods on the last 28 days, then forecast the next 28 days.
+"""Test four forecasting methods on the last 28 days, then forecast the next 28 days.
 
 Methods: moving average, Holt-Winters, LightGBM, and a blend of moving average + LightGBM.
-Run: python src/pipeline/forecast_demand.py
 """
 import logging
 import warnings
