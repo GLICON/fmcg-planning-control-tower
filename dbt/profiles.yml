@@ -5,7 +5,7 @@ fmcg_planning:
     dev:
       type: sqlserver
       backend: mssql-python                              # Microsoft's driver, no ODBC install needed
-      server: localhost
+      server: "{{ env_var('MSSQL_HOST', 'localhost') }}"         # "sql2022" when running inside Docker
       port: 1433
       database: fmcg_planning
       schema: analytics                                  # dbt builds everything in the "analytics" schema
