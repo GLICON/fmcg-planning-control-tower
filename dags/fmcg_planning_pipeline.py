@@ -4,14 +4,16 @@ The steps and their order are the same as src/run_pipeline.py.
 """
 from datetime import timedelta
 from pathlib import Path
+import os
 
 import pendulum
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.sdk import DAG
 
 PROJECT = Path(__file__).resolve().parents[1]       # the project folder (this file is in dags/)
-PYTHON = PROJECT / "fpct" / "bin" / "python"        # the project's Python, with all the packages
-DBT = PROJECT / "fpct" / "bin" / "dbt"              # dbt is installed in the same environment
+# The Python and dbt that run the tasks: fpct on the laptop, or the paths Docker sets in docker-compose.yml
+PYTHON = os.getenv("PIPELINE_PYTHON", str(PROJECT / "fpct" / "bin" / "python"))
+DBT = os.getenv("PIPELINE_DBT", str(PROJECT / "fpct" / "bin" / "dbt"))
 
 
 def run_script(task_id, script):
@@ -30,10 +32,10 @@ with DAG(
     load = run_script("load_raw_data", "src/pipeline/load_raw_data.py")
     fix = run_script("fix_master_data", "src/pipeline/fix_master_data.py")
 
-    # dbt reads the SQL Server password from the environment, so load .env first
+    # dbt reads the SQL Server settings from the environment Airflow was started with
     dbt_build = BashOperator(
         task_id="dbt_build",
-        bash_command=f"set -a && source .env && set +a && {DBT} build --project-dir dbt --profiles-dir dbt",
+        bash_command=f"{DBT} build --project-dir dbt --profiles-dir dbt",
         cwd=str(PROJECT),
     )
 
