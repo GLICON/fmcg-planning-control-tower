@@ -16,7 +16,8 @@ ws = wb.active
 ws.title = "Planning Table"
 
 # Settings used by the formulas (change them in Excel and everything updates)
-ws["A1"] = "Weekly planning table"; ws["A1"].font = Font(bold=True, size=14)
+ws["A1"] = "Weekly planning table"
+ws["A1"].font = Font(bold=True, size=14)
 ws["A2"] = "Blue = data from the pipeline · Black = formulas · Yellow = settings you can change"
 ws["A4"], ws["B4"] = "Service level", 0.95
 ws["A5"], ws["B5"] = "Review period (days)", 7
