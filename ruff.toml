@@ -1,0 +1,6 @@
+# ruff settings (docs: https://docs.astral.sh/ruff/configuration/)
+line-length = 130
+extend-exclude = ["notebooks"]
+
+[lint]
+select = ["E", "F"]     # pycodestyle errors and pyflakes (unused imports, undefined names)

@@ -1,0 +1,14 @@
+# yamllint settings (docs: https://yamllint.readthedocs.io)
+extends: default
+ignore: |
+  fpct/
+  dbt/target/
+  dbt/dbt_packages/
+rules:
+  line-length:
+    max: 130
+  document-start: disable
+  truthy:
+    check-keys: false
+  indentation:
+    indent-sequences: consistent
