@@ -1,6 +1,5 @@
-# SQL Server 2022 for the data pipeline.
-# Start:  docker compose up -d        Stop:  docker compose down
-# The password is read from your .env file (MSSQL_SA_PASSWORD).
+# SQL Server 2022 and Airflow for the data pipeline.
+# The password is read from the .env file (MSSQL_SA_PASSWORD).
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -12,6 +11,25 @@ services:
     ports:
       - "1433:1433"
     volumes:
-      - sqlserver-data:/var/opt/mssql   # keeps your database between restarts
+      - sqlserver-data:/var/opt/mssql   # keeps the database between restarts
+
+  airflow:
+    build: .                          # the Dockerfile in this folder
+    container_name: airflow
+    command: standalone               # Airflow's all-in-one mode, the same as on the laptop
+    env_file: .env                    # MSSQL_SA_PASSWORD and the other settings
+    environment:
+      MSSQL_HOST: sql2022             # reach SQL Server by its container name (replaces localhost from .env)
+      PIPELINE_PYTHON: /opt/airflow/venv/bin/python
+      PIPELINE_DBT: /opt/airflow/venv/bin/dbt
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    ports:
+      - "8080:8080"                   # the Airflow screen at http://localhost:8080
+    volumes:
+      - .:/opt/project                # the project folder, so the DAG and scripts are always the latest
+    depends_on:
+      - sqlserver
+
 volumes:
   sqlserver-data:
