@@ -1,0 +1,62 @@
+# Checks every push to main and every pull request (docs: https://docs.github.com/en/actions)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    name: Lint Python and YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install ruff yamllint
+      - run: ruff check .
+      - run: yamllint .
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip                        # reuse downloaded packages between runs
+      - run: pip install -r requirements.txt pytest
+      - run: pytest
+
+  dbt-parse:
+    name: dbt project parses
+    runs-on: ubuntu-latest
+    env:
+      MSSQL_SA_PASSWORD: ci-not-a-real-password   # dbt parse reads profiles.yml but never connects
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install dbt-sqlserver mssql-python
+      - run: dbt parse --project-dir dbt --profiles-dir dbt
+
+  dag-import:
+    name: Airflow can load the DAG
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install Airflow 3.4.0 with its constraints file
+        run: >-
+          pip install "apache-airflow==3.4.0"
+          --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.13.txt"
+      - run: python tests/check_dag_imports.py
