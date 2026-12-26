@@ -1,8 +1,7 @@
-"""Step 7: inventory health for every active product.
+"""Inventory health for every active product.
 
 Safety stock, reorder point, fill rate, stock ageing (FIFO), ABC/XYZ segments, risk flags,
 and an SAP-ready proposal for MARC-EISBE (safety stock) and MARC-MINBE (reorder point).
-Run: python src/pipeline/check_inventory_health.py
 """
 import logging
 from statistics import NormalDist

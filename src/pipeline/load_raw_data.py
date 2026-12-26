@@ -1,6 +1,6 @@
 """Load the raw SupplyGraph files into SQL Server as SAP-style tables.
 
-Tables: MARA (material master), MARC (plant data), VBAP (sales order items),
+Tables: MARA (material master), MARC (plant data), VBAP (sales order items), MSEG (goods movements) and dim_date (calendar).
 """
 import logging
 

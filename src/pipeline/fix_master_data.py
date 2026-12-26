@@ -1,5 +1,6 @@
-"""Runs sql/01_check_master_data.sql, then sql/02_fix_master_data.sql, then checks again.
-Run: python src/pipeline/fix_master_data.py
+"""Check the material master and add any missing records.
+
+Runs sql/01_check_master_data.sql, then sql/02_fix_master_data.sql, then checks again.
 """
 import logging
 
