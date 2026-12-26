@@ -1,4 +1,4 @@
-"""(After dbt build): read the tested star schema and save it for the next steps"""
+"""Read the tested star schema (after dbt build) and save it for the next steps."""
 import logging
 
 import pandas as pd
