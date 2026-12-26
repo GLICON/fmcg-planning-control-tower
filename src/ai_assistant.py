@@ -4,7 +4,8 @@ Run:  python src/ai_assistant.py --dry-run   saves the prompt to outputs/ai_prom
       python src/ai_assistant.py             sends it to the Claude API (needs ANTHROPIC_API_KEY in .env)
 """
 
-import os, sys
+import os
+import sys
 from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
