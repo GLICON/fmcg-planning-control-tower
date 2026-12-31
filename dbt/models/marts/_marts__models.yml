@@ -1,34 +1,63 @@
 version: 2
 
-# Tests on the final tables (run with: dbt build)
 models:
   - name: fct_daily_flows
-    description: One row per product per day with ordered, produced, issued and delivered units.
+    description: >
+      Fact table of the star schema. One row per product per day (41 products x 221 days = 9,061 rows),
+      with the units ordered, produced, sent to the factory and delivered. Days with no activity are 0,
+      not missing. The forecast and inventory steps read this table.
     columns:
-      - name: product
-        data_tests:
-          - not_null
       - name: calendar_date
+        description: The day. Joins to dim_date.
         data_tests:
           - not_null
+      - name: product
+        description: Material number. Joins to dim_product.
+        data_tests:
+          - not_null
+      - name: ordered_units
+        description: Units ordered that day (from VBAP).
+      - name: ordered_tonnes
+        description: Tonnes ordered that day (from VBAP). Used for ABC classes because the data has no prices.
+      - name: produced_units
+        description: Units produced that day (movement type 101).
+      - name: issued_units
+        description: Units sent to the factory that day (movement type 311).
+      - name: delivered_units
+        description: Units delivered to customers that day (movement type 601). Fill rate = delivered / ordered.
 
   - name: dim_product
-    description: One row per product with its group, plant and Active/Inactive status.
+    description: >
+      One row per product, with its group, plant and status. Inactive means the product was ordered
+      but never produced or delivered, so it is not forecast.
     columns:
       - name: product
+        description: Material number. The primary key.
         data_tests:
           - unique
           - not_null
+      - name: product_group
+        description: Product group.
+      - name: sub_group
+        description: Product sub-group.
+      - name: plant
+        description: Plant that makes the product.
       - name: status
+        description: Active or Inactive.
         data_tests:
-          - accepted_values:        # only these two values are allowed
+          - accepted_values:
               arguments:
                 values: ['Active', 'Inactive']
 
   - name: dim_date
-    description: One row per day.
+    description: Date dimension of the star schema. One row per day (221 days).
     columns:
       - name: calendar_date
+        description: The day. The primary key.
         data_tests:
           - unique
           - not_null
+      - name: year
+        description: Year.
+      - name: month
+        description: Month number (1 to 12).
