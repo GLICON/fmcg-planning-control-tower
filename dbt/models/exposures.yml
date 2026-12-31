@@ -21,7 +21,7 @@ exposures:
     type: application
     maturity: medium
     description: Web app where planners see the forecast, forecast accuracy and stock risks.
-    url: https://github.com/GLICON/fmcg-planning-control-tower/blob/main/app.py
+    url: https://fmcg-control-tower.streamlit.app
     depends_on:
       - ref('fct_daily_flows')
       - ref('dim_product')
