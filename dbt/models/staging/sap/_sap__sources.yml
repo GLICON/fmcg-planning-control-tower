@@ -1,12 +1,47 @@
 version: 2
 
-# The raw tables loaded by notebook 01 (SAP-style names)
 sources:
   - name: sap
+    description: Raw SAP-style tables. The load_raw_data task loads them and dbt only reads them.
     schema: dbo
     tables:
-      - name: MARA       # material master
-      - name: MARC       # plant data per material
-      - name: VBAP       # sales order items
-      - name: MSEG       # goods movements
-      - name: dim_date   # calendar, one row per day
+      - name: MARA
+        description: Material master. One row per product.
+        columns:
+          - name: MATNR
+            description: Material number (the product code).
+          - name: SPART
+            description: Division. Used as the product group.
+          - name: MATKL
+            description: Material group. Used as the product sub-group.
+      - name: MARC
+        description: Plant data for each product.
+        columns:
+          - name: MATNR
+            description: Material number.
+          - name: WERKS
+            description: Plant code.
+      - name: VBAP
+        description: Sales order items. One row per product per order date.
+        columns:
+          - name: ERDAT
+            description: Date the order was created.
+          - name: MATNR
+            description: Material number.
+          - name: KWMENG
+            description: Ordered quantity in units.
+          - name: BRGEW
+            description: Ordered quantity in tonnes.
+      - name: MSEG
+        description: Goods movements. 101 = produced, 311 = sent to the factory, 601 = delivered to customers.
+        columns:
+          - name: BUDAT_MKPF
+            description: Date the movement was posted.
+          - name: MATNR
+            description: Material number.
+          - name: BWART
+            description: Movement type (101, 311 or 601).
+          - name: MENGE
+            description: Quantity moved, in units.
+      - name: dim_date
+        description: Calendar with one row per day, from 1 January to 9 August 2023.

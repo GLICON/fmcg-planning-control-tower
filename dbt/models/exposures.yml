@@ -1,0 +1,41 @@
+version: 2
+
+# What uses the marts. These show at the end of the lineage graph in dbt docs.
+exposures:
+  - name: demand_forecast
+    label: Demand forecast and inventory health
+    type: ml
+    maturity: medium
+    description: >
+      Python steps that forecast the next 28 days for each product,
+      then work out safety stock, reorder points and stock risks.
+    url: https://github.com/GLICON/fmcg-planning-control-tower/tree/main/src/pipeline
+    depends_on:
+      - ref('fct_daily_flows')
+      - ref('dim_product')
+    owner:
+      name: GLICON
+
+  - name: control_tower_app
+    label: Streamlit control tower
+    type: application
+    maturity: medium
+    description: Web app where planners see the forecast, forecast accuracy and stock risks.
+    url: https://github.com/GLICON/fmcg-planning-control-tower/blob/main/app.py
+    depends_on:
+      - ref('fct_daily_flows')
+      - ref('dim_product')
+    owner:
+      name: GLICON
+
+  - name: planning_workbook
+    label: Excel planning workbook
+    type: analysis
+    maturity: medium
+    description: Weekly Excel workbook for planners. The build_excel task rebuilds it.
+    url: https://github.com/GLICON/fmcg-planning-control-tower/blob/main/excel/planning_workbook.xlsx
+    depends_on:
+      - ref('fct_daily_flows')
+      - ref('dim_product')
+    owner:
+      name: GLICON

@@ -1,28 +1,61 @@
 version: 2
 
-# Tests on the cleaned source data (run with: dbt build)
 models:
   - name: stg_sap__materials
+    description: One row per product. Joins MARA to MARC and gives the columns clear names.
     columns:
       - name: product
+        description: Material number (MARA-MATNR).
         data_tests:
-          - unique                  # each material appears once
+          - unique
           - not_null
+      - name: product_group
+        description: Product group (MARA-SPART).
+      - name: sub_group
+        description: Product sub-group (MARA-MATKL).
+      - name: plant
+        description: Plant that makes the product (MARC-WERKS).
 
   - name: stg_sap__sales_orders
+    description: Sales order items from VBAP, with clear column names and a proper date type.
     columns:
+      - name: order_date
+        description: Date the order was created (VBAP-ERDAT).
       - name: product
+        description: Material number. Every order must have a product in the material master.
         data_tests:
           - not_null
-          - relationships:          # every order must have a material master record
+          - relationships:
               arguments:
                 to: ref('stg_sap__materials')
                 field: product
+      - name: ordered_units
+        description: Ordered quantity in units (VBAP-KWMENG).
+      - name: ordered_tonnes
+        description: Ordered quantity in tonnes (VBAP-BRGEW).
 
   - name: stg_sap__goods_movements
+    description: Goods movements from MSEG, with clear column names. Only movement types 101, 311 and 601 are allowed.
     columns:
+      - name: posting_date
+        description: Date the movement was posted (MSEG-BUDAT_MKPF).
+      - name: product
+        description: Material number (MSEG-MATNR).
       - name: movement_type
+        description: 101 = produced, 311 = sent to the factory, 601 = delivered.
         data_tests:
-          - accepted_values:        # only the three movement types we expect
+          - accepted_values:
               arguments:
                 values: ['101', '311', '601']
+      - name: quantity
+        description: Quantity moved, in units (MSEG-MENGE).
+
+  - name: stg_sap__calendar
+    description: One row per day, with the year and the month.
+    columns:
+      - name: calendar_date
+        description: The day.
+      - name: year
+        description: Year.
+      - name: month
+        description: Month number (1 to 12).
