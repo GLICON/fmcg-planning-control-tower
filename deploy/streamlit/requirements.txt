@@ -1,0 +1,4 @@
+# Only what app.py needs on Streamlit Community Cloud
+streamlit>=1.40
+pandas>=2.2
+plotly>=5.24
