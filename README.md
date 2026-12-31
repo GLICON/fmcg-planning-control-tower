@@ -10,7 +10,7 @@ containerised with Docker and tested in CI, delivering weekly demand forecasts a
 ![Airflow](https://img.shields.io/badge/Airflow-3.4-017CEE?logo=apacheairflow&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?logo=docker&logoColor=white)
 
-[What this shows](#what-this-shows-a-data-team) · [Architecture](#architecture) · [Data quality](#data-quality) · [Runbook](#when-a-run-fails) · [Design decisions](#design-decisions) · [Enterprise mapping](#how-this-maps-to-an-enterprise-fmcg-data-platform) · [Run it](#run-it)
+[What this shows](#what-this-shows-a-data-team) [Live app](https://fmcg-control-tower.streamlit.app) · [Architecture](#architecture) · [Data quality](#data-quality) · [Runbook](#when-a-run-fails) · [Design decisions](#design-decisions) · [Enterprise mapping](#how-this-maps-to-an-enterprise-fmcg-data-platform) · [Run it](#run-it)
 
 > **The problem.** Every week, FMCG planners need to know which products will run short, which are overstocked and
 > how far to trust the forecast. In many companies that answer comes from spreadsheets rebuilt by hand from SAP exports.
@@ -24,6 +24,7 @@ containerised with Docker and tested in CI, delivering weekly demand forecasts a
 
 *Drawn in draw.io. The PNG has the diagram embedded: open it in draw.io to edit. Source: [`docs/diagrams/architecture.drawio`](docs/diagrams/architecture.drawio).*
 
+**[▶ Open the live app](https://fmcg-control-tower.streamlit.app)**: the planners' view of the forecast, forecast accuracy and stock risks.
 **[▶ Explore the data model: interactive dbt docs](https://glicon.github.io/fmcg-planning-control-tower/dbt/)**: lineage, SQL, columns and tests for every model.
 
 ## At a glance
@@ -241,6 +242,7 @@ What a reviewer should know, and what I would do about each:
 | The SQL is not linted | SQLFluff in CI, the same way ruff lints Python |
 | One `airflow standalone` container on a laptop | The official Compose setup on a small cloud VM, so the schedule runs unattended |
 | Secrets live in a local `.env` file | A secrets manager |
+| The live app reads the CSVs saved in `outputs/`, so it shows the last committed run | Read straight from the warehouse once the pipeline runs on a server |
 
 ## Run it
 
@@ -310,6 +312,7 @@ excel/              planning_workbook.xlsx
 docs/diagrams/      architecture diagram source (draw.io)
 docs/dbt/           dbt docs site, published with GitHub Pages
 docs/               AI policy, Power BI guide, screenshots
+deploy/streamlit/   entry point and small requirements file for Streamlit Community Cloud
 ```
 
 ## Assumptions
